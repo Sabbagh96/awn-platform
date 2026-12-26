@@ -196,7 +196,7 @@ select null, v.title, v.category, v.meals, v.meals, v.start_time, v.end_time, v.
 from (values
   ('Fresh vegetable boxes', 'Groceries', 20, '17:00', '20:00', 'Nasr City, Cairo', 'Green Basket Market', '/food/vegetables.jpg'),
   ('Bread and pastry trays', 'Bakery', 35, '19:00', '21:30', 'Downtown, Cairo', 'Fino Bakery', '/food/bread.jpg'),
-  ('Cooked meals: rice and chicken', 'Meals', 25, '13:00', '16:00', 'Maadi, Cairo', 'Nour Kitchen', '/food/meals.jpg'),
+  ('Cooked meals: rice and chicken', 'Meals', 25, '13:00', '16:00', 'Maadi, Cairo', 'Nour Kitchen', '/food/meal-chicken.jpg'),
   ('Fruit crates', 'Produce', 15, '10:00', '13:00', 'Heliopolis, Cairo', 'Sunrise Greengrocer', '/food/fruit.jpg')
 ) as v(title, category, meals, start_time, end_time, address, donor, image)
 where not exists (select 1 from public.surplus_donations);
