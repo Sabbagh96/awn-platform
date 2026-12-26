@@ -665,3 +665,11 @@ section .awn-rule {
     flex-wrap: wrap;
   }
 }
+
+/* ---------- nav toggle focus ---------- */
+.awn-classic-navbar .navbar-toggler:focus,
+.awn-classic-navbar .navbar-toggler:focus-visible {
+  outline: none;
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px rgba(224, 109, 43, 0.22);
+}
