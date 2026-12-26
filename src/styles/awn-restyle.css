@@ -457,3 +457,37 @@ section .awn-rule {
     height: 190px;
   }
 }
+
+/* ---------- chips and stat band ---------- */
+.awn-chip {
+  align-self: flex-start;
+}
+
+.stats-band {
+  background: #ffffff;
+  border: 1px solid rgba(44, 27, 24, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(44, 27, 24, 0.04);
+}
+
+.stats-band::after {
+  display: none;
+}
+
+.stat-item {
+  color: var(--awn-ink);
+  padding: 2.25rem 1rem;
+}
+
+.stat-item + .stat-item {
+  border-left: 1px solid rgba(44, 27, 24, 0.08);
+  border-image: none;
+}
+
+.stat-num {
+  color: var(--awn-ink);
+}
+
+.stat-label {
+  color: var(--clr-text-muted);
+}
