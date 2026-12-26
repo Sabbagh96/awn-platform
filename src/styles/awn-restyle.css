@@ -573,3 +573,64 @@ section .awn-rule {
   color: var(--awn-orange);
   font-weight: 600;
 }
+
+/* ---------- contact form ---------- */
+.awn-field-error {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  color: #b3261e;
+}
+
+.awn-input.is-invalid {
+  border-color: #d9534f;
+  background-color: #fff7f6;
+}
+
+.awn-form-error {
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: #fff2f0;
+  border: 1px solid #f3c6c1;
+  color: #7a2118;
+  font-size: 0.94rem;
+}
+
+.awn-form-error a {
+  color: #7a2118;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.awn-confirm {
+  padding: 0.5rem 0;
+}
+
+.awn-confirm-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(224, 109, 43, 0.12);
+  color: var(--awn-orange);
+  font-size: 1.4rem;
+}
+
+.awn-contact-line {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.4rem 0;
+  color: var(--clr-text-muted);
+}
+
+.awn-contact-line i {
+  color: var(--awn-orange);
+}
+
+.awn-contact-line a {
+  color: var(--awn-ink);
+  font-weight: 600;
+  word-break: break-word;
+}
