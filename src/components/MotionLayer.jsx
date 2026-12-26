@@ -105,7 +105,6 @@ function MotionLayer() {
       revealObserver.disconnect();
       counterObserver.disconnect();
       thread.remove();
-      shapes.remove();
     };
   }, []);
 
