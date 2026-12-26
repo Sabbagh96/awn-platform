@@ -22,6 +22,7 @@ import AdminDashboard from "./admin/AdminDashboard";
 
 import Hero from "./Home/Hero";
 import Impact from "./Home/Impact";
+import HomeSections from "./Home/HomeSections";
 import AboutPage from "./About/AboutPage";
 import HowItWorksPage from "./How it Works/HowItWorksPage";
 import VolunteersPage from "./Volunteers/VolunteersPage";
@@ -35,6 +36,7 @@ const HomeView = () => (
   <>
     <Hero />
     <Impact />
+    <HomeSections />
   </>
 );
 

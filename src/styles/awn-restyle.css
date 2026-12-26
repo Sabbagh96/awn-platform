@@ -300,3 +300,54 @@ section .awn-rule {
     transform: none;
   }
 }
+
+/* ---------- home sections ---------- */
+.awn-meal-photo {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.awn-chip {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(224, 109, 43, 0.12);
+  color: #a94c17;
+  font-weight: 600;
+}
+
+.awn-step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: var(--awn-sweep);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.awn-btn-outline {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#fffdfa, #fffdfa) padding-box,
+    var(--awn-sweep) border-box;
+  color: var(--awn-ink);
+  font-weight: 600;
+}
+
+.awn-btn-outline:hover {
+  color: var(--awn-orange);
+}
+
+@media (max-width: 575.98px) {
+  .awn-meal-photo {
+    height: 176px;
+  }
+}
