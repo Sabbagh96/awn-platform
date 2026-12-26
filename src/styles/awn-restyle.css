@@ -634,3 +634,34 @@ section .awn-rule {
   font-weight: 600;
   word-break: break-word;
 }
+
+/* ---------- mobile nav panel ---------- */
+@media (max-width: 991.98px) {
+  .awn-classic-navbar .navbar-toggler {
+    color: var(--awn-ink);
+    padding: 0.35rem 0.5rem;
+  }
+
+  .awn-classic-navbar .navbar-collapse {
+    background: #fffdfa;
+    margin-top: 0.75rem;
+    padding: 1rem 1rem 1.25rem;
+    border-radius: 16px;
+    border: 1px solid rgba(44, 27, 24, 0.08);
+    box-shadow: 0 18px 40px -30px rgba(44, 27, 24, 0.45);
+  }
+
+  .awn-classic-navbar .navbar-nav {
+    gap: 0.1rem;
+  }
+
+  .awn-classic-navbar .nav-link {
+    padding: 0.6rem 0.25rem;
+    font-size: 1rem;
+  }
+
+  .awn-classic-navbar .navbar-collapse > .d-flex {
+    margin-top: 0.9rem;
+    flex-wrap: wrap;
+  }
+}

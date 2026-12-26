@@ -47,7 +47,9 @@ function AppShellHeader() {
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
   const edgeLockRef = useRef(false);
+  const navRef = useRef(null);
 
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
@@ -66,6 +68,7 @@ function AppShellHeader() {
 
   useEffect(() => {
     setDrawerOpen(false);
+    setNavOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
@@ -73,11 +76,23 @@ function AppShellHeader() {
       if (e.key === "Escape") {
         setDrawerOpen(false);
         setSettingsOpen(false);
+        setNavOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  useEffect(() => {
+    if (!navOpen) return undefined;
+    const onPointerDown = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setNavOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [navOpen]);
 
   const triggerEdgeDrawer = () => {
     if (!user || drawerOpen || settingsOpen || edgeLockRef.current) return;
@@ -162,7 +177,10 @@ function AppShellHeader() {
 
   return (
     <>
-      <nav className="navbar navbar-expand-lg sticky-top awn-classic-navbar py-2">
+      <nav
+        ref={navRef}
+        className="navbar navbar-expand-lg sticky-top awn-classic-navbar py-2"
+      >
         <div className="container">
           <Link
             to="/"
@@ -186,14 +204,19 @@ function AppShellHeader() {
           <button
             className="navbar-toggler border-0"
             type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#awnClassicNav"
-            aria-label="Toggle navigation"
+            aria-label={navOpen ? "Close menu" : "Open menu"}
+            aria-expanded={navOpen}
+            aria-controls="awnClassicNav"
+            onClick={() => setNavOpen((open) => !open)}
           >
-            <span className="navbar-toggler-icon" />
+            {navOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
 
-          <div className="collapse navbar-collapse" id="awnClassicNav">
+          <div
+            className={`collapse navbar-collapse${navOpen ? " show" : ""}`}
+            id="awnClassicNav"
+            onClick={() => setNavOpen(false)}
+          >
             <ul className="navbar-nav mx-auto gap-lg-3">
               <li className="nav-item">
                 <Link className="nav-link" to="/">
