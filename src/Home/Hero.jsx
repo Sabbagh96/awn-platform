@@ -1,94 +1,63 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 function Hero() {
   return (
-    <div>
-      <header className="hero" id="home">
-        <div className="hero-glow" />
-        <span className="blob blob-1" />
-        <span className="blob blob-2" />
-        <span className="blob blob-3" />
-        <div className="container position-relative">
-          <div className="row align-items-center g-5">
-            <div className="col-lg-6">
-              <span className="eyebrow">
-                <i className="bi bi-stars" /> 128,400+ Lives Touched This Year
-              </span>
-              <h1 className="hero-title mt-4">
-                A small action becomes{" "}
-                <span className="accent-underline">
-                  someone's
-                  <svg viewBox="0 0 200 14" preserveAspectRatio="none">
-                    <path
-                      d="M2 10 Q 50 2 100 8 T 198 6"
-                      stroke="#F59E0B"
-                      strokeWidth={5}
-                      fill="none"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>{" "}
-                whole tomorrow.
-              </h1>
-              <p className="hero-lead mt-4">
-                A little kindness can change a life. Awn connects people who
-                want to help with those who need it most, making donations
-                easier, more transparent, and more impactful. Every contribution
-                brings us one step closer to a better tomorrow.
-              </p>
+    <header className="hero" id="home">
+      <div className="container">
+        <div className="row align-items-center g-5">
+          <div className="col-lg-6">
+            <span className="eyebrow">
+              <i className="bi bi-stars" /> Surplus food, shared
+            </span>
+            <h1 className="hero-title mt-4">
+              A small action becomes{" "}
+              <span className="accent-underline">someone&rsquo;s</span> whole
+              tomorrow.
+            </h1>
+            <p className="hero-lead mt-4">
+              Awn connects kitchens that have food left over with the charities
+              and families who need it, so good food reaches a plate instead of
+              a bin.
+            </p>
 
-              <div className="d-flex align-items-center gap-3 mt-5">
-                <div className="hero-avatars">
-                  <img
-                    src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=100&h=100&fit=crop&auto=format"
-                    alt="Donor"
-                  />
-                  <img
-                    src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&auto=format"
-                    alt="Donor"
-                  />
-                  <img
-                    src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&h=100&fit=crop&auto=format"
-                    alt="Donor"
-                  />
-                </div>
-                <div>
-                  <div
-                    className="fw-bold font-display"
-                    style={{ fontSize: ".9rem" }}
-                  >
-                    12,600+ donors
-                  </div>
-                  <div className="text-muted" style={{ fontSize: ".8rem" }}>
-                    trust Hopewell with their giving
-                  </div>
-                </div>
-              </div>
+            <div className="hero-actions mt-4">
+              <Link className="btn awn-btn-primary rounded-pill px-4" to="/donor">
+                Donate surplus
+              </Link>
+              <Link className="btn awn-btn-outline rounded-pill px-4" to="/products">
+                Find meals
+              </Link>
             </div>
-            <div className="col-lg-6">
-              <div className="hero-media">
-                <div className="hero-media-frame">
-                  <img
-                    src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&h=1000&fit=crop&auto=format"
-                    alt="Children supported by Hopewell smiling"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="float-card float-card-1">
-                  <span className="fc-icon">
-                    <i className="bi bi-cup-hot-fill" />
-                  </span>
-                  <div>
-                    <div className="fc-val">42,180</div>
-                    <div className="fc-label">Meals served today</div>
-                  </div>
-                </div>
+
+            <dl className="hero-stats mt-5">
+              <div>
+                <dt>42,180</dt>
+                <dd>meals shared</dd>
               </div>
-            </div>
+              <div>
+                <dt>12,600+</dt>
+                <dd>donors</dd>
+              </div>
+              <div>
+                <dt>128,400+</dt>
+                <dd>lives touched</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="col-lg-6">
+            <figure className="hero-media">
+              <img
+                src="/photos/hero.jpg"
+                alt="Volunteers cooking a large pot of food in a community kitchen"
+                loading="eager"
+              />
+            </figure>
           </div>
         </div>
-      </header>
-    </div>
+      </div>
+    </header>
   );
 }
 

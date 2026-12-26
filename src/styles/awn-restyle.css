@@ -1,6 +1,6 @@
 /* Awn — shared visual layer
-   Gradient wash, gradient wordmark and rules, gradient card edges, drifting shapes,
-   scroll reveals, animated counters and a colour-shifting scroll progress thread.
+   Gradient wash, gradient wordmark and rules, gradient card edges, scroll reveals,
+   animated counters and a colour-shifting scroll progress thread.
    Loaded after awn-theme.css so it only refines what is already there. */
 
 :root {
@@ -19,10 +19,10 @@
 body {
   background-color: var(--awn-cream);
   background-image:
-    radial-gradient(58rem 40rem at 8% -8%, rgba(224, 109, 43, 0.16), transparent 62%),
-    radial-gradient(46rem 34rem at 92% 4%, rgba(122, 90, 248, 0.14), transparent 60%),
-    radial-gradient(52rem 38rem at 70% 96%, rgba(255, 95, 162, 0.13), transparent 64%),
-    radial-gradient(40rem 30rem at 20% 78%, rgba(255, 209, 102, 0.16), transparent 62%);
+    radial-gradient(58rem 40rem at 8% -8%, rgba(224, 109, 43, 0.07), transparent 62%),
+    radial-gradient(46rem 34rem at 92% 4%, rgba(122, 90, 248, 0.06), transparent 60%),
+    radial-gradient(52rem 38rem at 70% 96%, rgba(255, 95, 162, 0.05), transparent 64%),
+    radial-gradient(40rem 30rem at 20% 78%, rgba(255, 209, 102, 0.07), transparent 62%);
   background-attachment: fixed;
   background-repeat: no-repeat;
 }
@@ -152,73 +152,6 @@ section .awn-rule {
   border-image: var(--awn-sweep) 1;
 }
 
-/* ---------- drifting shapes ---------- */
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(42px);
-  opacity: 0.5;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.blob-1 {
-  background: radial-gradient(circle, rgba(224, 109, 43, 0.55), transparent 70%);
-  animation: awn-drift-a 26s ease-in-out infinite;
-}
-
-.blob-2 {
-  background: radial-gradient(circle, rgba(122, 90, 248, 0.5), transparent 70%);
-  animation: awn-drift-b 32s ease-in-out infinite;
-}
-
-.blob-3 {
-  background: radial-gradient(circle, rgba(255, 209, 102, 0.55), transparent 70%);
-  animation: awn-drift-c 24s ease-in-out infinite;
-}
-
-.awn-float-shape {
-  position: fixed;
-  border-radius: 50%;
-  filter: blur(60px);
-  opacity: 0.28;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.awn-float-shape.one {
-  width: 22rem;
-  height: 22rem;
-  top: -6rem;
-  right: -8rem;
-  background: radial-gradient(circle, rgba(255, 95, 162, 0.55), transparent 70%);
-  animation: awn-drift-a 30s ease-in-out infinite;
-}
-
-.awn-float-shape.two {
-  width: 18rem;
-  height: 18rem;
-  bottom: 8rem;
-  left: -7rem;
-  background: radial-gradient(circle, rgba(122, 90, 248, 0.45), transparent 70%);
-  animation: awn-drift-b 38s ease-in-out infinite;
-}
-
-@keyframes awn-drift-a {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(2.2rem, -1.6rem, 0) scale(1.08); }
-}
-
-@keyframes awn-drift-b {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1.04); }
-  50% { transform: translate3d(-2.6rem, 1.8rem, 0) scale(0.96); }
-}
-
-@keyframes awn-drift-c {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(1.4rem, 2.2rem, 0); }
-}
-
 /* ---------- scroll progress thread ---------- */
 .awn-progress-thread {
   position: fixed;
@@ -272,15 +205,10 @@ section .awn-rule {
     border-radius: 18px;
   }
 
-  .awn-float-shape {
-    opacity: 0.18;
-  }
 }
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .blob,
-  .awn-float-shape,
   .awn-progress-thread {
     animation: none !important;
     transition: none !important;
@@ -349,5 +277,183 @@ section .awn-rule {
 @media (max-width: 575.98px) {
   .awn-meal-photo {
     height: 176px;
+  }
+}
+
+/* =========================================================
+   Clean pass: Awn palette tokens, flat radii, open spacing
+   ========================================================= */
+
+:root {
+  --clr-primary: #e06d2b;
+  --clr-primary-dark: #be5216;
+  --clr-primary-light: #ffead9;
+  --clr-secondary: #7a5af8;
+  --clr-secondary-light: #ece8ff;
+  --clr-accent: #ff5fa2;
+  --clr-bg: #fdf8f3;
+  --clr-surface: #ffffff;
+  --clr-text: #2c1b18;
+  --clr-text-muted: #6b5a54;
+  --shadow-soft: 0 18px 40px -30px rgba(44, 27, 24, 0.35);
+  --shadow-lift: 0 24px 50px -32px rgba(44, 27, 24, 0.4);
+}
+
+/* ---------- rhythm ---------- */
+.section-pad {
+  padding: clamp(3.5rem, 7vw, 5.75rem) 0;
+}
+
+.hero {
+  padding: clamp(6.5rem, 10vw, 8.5rem) 0 clamp(3.5rem, 6vw, 5rem);
+  background: none;
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 5.2vw, 3.4rem);
+  line-height: 1.06;
+  max-width: 16ch;
+}
+
+.hero-lead {
+  max-width: 46ch;
+  color: var(--clr-text-muted);
+}
+
+.hero-title .accent-underline {
+  color: inherit;
+  padding-bottom: 0.06em;
+  background-image: var(--awn-sweep);
+  background-repeat: no-repeat;
+  background-size: 100% 3px;
+  background-position: 0 100%;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-media {
+  margin: 0;
+}
+
+.hero-media img {
+  width: 100%;
+  aspect-ratio: 1 / 1.02;
+  object-fit: cover;
+  object-position: 46% 52%;
+  border-radius: 20px;
+  display: block;
+  box-shadow: var(--shadow-lift);
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(1.5rem, 5vw, 3rem);
+  margin-bottom: 0;
+}
+
+.hero-stats > div {
+  margin: 0;
+}
+
+.hero-stats dt {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 3.2vw, 1.7rem);
+  line-height: 1.1;
+  color: var(--awn-ink);
+  letter-spacing: -0.01em;
+}
+
+.hero-stats dd {
+  margin: 0.4rem 0 0;
+  font-size: 0.76rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--clr-text-muted);
+}
+
+/* ---------- flat, deliberate shapes ---------- */
+.awn-wave-btn {
+  animation: none;
+  border-radius: 999px;
+}
+
+.awn-brand-emblem {
+  border-radius: 12px;
+}
+
+.navbar-brand:hover .awn-brand-emblem {
+  transform: none;
+}
+
+.awn-sculpt-card {
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(44, 27, 24, 0.04);
+}
+
+.awn-sculpt-card:hover {
+  box-shadow: 0 20px 44px -34px rgba(44, 27, 24, 0.45);
+  transform: none;
+}
+
+.awn-sculpt-img {
+  border-radius: 14px;
+}
+
+.awn-step-pill {
+  border-radius: 12px;
+}
+
+.awn-petrol-footer {
+  border-radius: 0;
+  border-top: 1px solid rgba(248, 244, 239, 0.14);
+}
+
+/* ---------- section heads ---------- */
+.awn-section-head {
+  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.awn-section-head::after {
+  width: 64px;
+  opacity: 0.9;
+}
+
+/* ---------- eyebrow ---------- */
+.eyebrow {
+  background: #ffffff;
+  color: var(--awn-orange);
+  border: 1px solid rgba(44, 27, 24, 0.1);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+/* ---------- buttons ---------- */
+.awn-btn-primary {
+  border: 0;
+  background: var(--awn-ink);
+  color: #fffaf5;
+  font-weight: 600;
+}
+
+.awn-btn-primary:hover,
+.awn-btn-primary:focus {
+  background: #4a2f2a;
+  color: #ffffff;
+}
+
+/* ---------- meal photos ---------- */
+.awn-meal-photo {
+  height: 210px;
+}
+
+@media (max-width: 575.98px) {
+  .awn-meal-photo {
+    height: 190px;
   }
 }

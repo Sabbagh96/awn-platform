@@ -87,7 +87,7 @@ function HomeSections() {
               <div className="col-12 col-md-4" key={meal.id}>
                 <article className="awn-sculpt-card h-100 d-flex flex-column overflow-hidden">
                   <img
-                    src={meal.image_url || "/food/vegetables.jpg"}
+                    src={meal.image_url || "/photos/vegetables.jpg"}
                     alt={meal.food_title}
                     className="awn-meal-photo"
                     loading="lazy"

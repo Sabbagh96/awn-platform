@@ -36,19 +36,11 @@ function MotionLayer() {
     window.addEventListener("resize", onScroll);
     paint();
 
-    // ---------- floating shapes behind everything ----------
-    const shapes = document.createElement("div");
-    shapes.setAttribute("aria-hidden", "true");
-    shapes.innerHTML =
-      '<span class="awn-float-shape one"></span><span class="awn-float-shape two"></span>';
-    document.body.appendChild(shapes);
-
     if (reduced || typeof IntersectionObserver === "undefined") {
       return () => {
         window.removeEventListener("scroll", onScroll);
         window.removeEventListener("resize", onScroll);
         thread.remove();
-        shapes.remove();
       };
     }
 

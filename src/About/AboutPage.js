@@ -10,15 +10,15 @@ function AboutPage() {
               <div className="about-collage">
                 <div className="img-a">
                   <img
-                    src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=800&h=650&fit=crop&auto=format"
-                    alt="Volunteers distributing supplies"
+                    src="/photos/bread.jpg"
+                    alt="Fresh loaves ready for collection at a bakery"
                     loading="lazy"
                   />
                 </div>
                 <div className="img-b">
                   <img
-                    src="https://images.unsplash.com/photo-1593113630400-ea4288922497?w=500&h=500&fit=crop&auto=format"
-                    alt="Child receiving school supplies"
+                    src="/photos/fruit.jpg"
+                    alt="Fresh fruit at a market stall"
                     loading="lazy"
                   />
                 </div>
