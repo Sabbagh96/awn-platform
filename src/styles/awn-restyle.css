@@ -1,0 +1,302 @@
+/* Awn — shared visual layer
+   Gradient wash, gradient wordmark and rules, gradient card edges, drifting shapes,
+   scroll reveals, animated counters and a colour-shifting scroll progress thread.
+   Loaded after awn-theme.css so it only refines what is already there. */
+
+:root {
+  --awn-orange: #e06d2b;
+  --awn-purple: #7a5af8;
+  --awn-pink: #ff5fa2;
+  --awn-lemon: #ffd166;
+  --awn-cream: #fdf8f3;
+  --awn-ink: #2c1b18;
+  --awn-petrol: #16323d;
+  --awn-sweep: linear-gradient(100deg, var(--awn-orange) 0%, var(--awn-pink) 42%, var(--awn-purple) 72%, var(--awn-lemon) 100%);
+  --awn-sweep-soft: linear-gradient(100deg, rgba(224, 109, 43, 0.35), rgba(255, 95, 162, 0.3) 45%, rgba(122, 90, 248, 0.3) 75%, rgba(255, 209, 102, 0.35));
+}
+
+/* ---------- background wash ---------- */
+body {
+  background-color: var(--awn-cream);
+  background-image:
+    radial-gradient(58rem 40rem at 8% -8%, rgba(224, 109, 43, 0.16), transparent 62%),
+    radial-gradient(46rem 34rem at 92% 4%, rgba(122, 90, 248, 0.14), transparent 60%),
+    radial-gradient(52rem 38rem at 70% 96%, rgba(255, 95, 162, 0.13), transparent 64%),
+    radial-gradient(40rem 30rem at 20% 78%, rgba(255, 209, 102, 0.16), transparent 62%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* ---------- type scale ---------- */
+body,
+p,
+li,
+.awn-input,
+.form-control {
+  font-size: 1.03rem;
+  line-height: 1.7;
+}
+
+h1,
+.hero-title {
+  font-size: clamp(2.1rem, 5vw, 3.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.55rem, 3.4vw, 2.1rem);
+  letter-spacing: -0.015em;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+}
+
+h4,
+h5 {
+  font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+}
+
+.lead,
+.hero-lead {
+  font-size: clamp(1.05rem, 2.1vw, 1.22rem);
+  line-height: 1.75;
+}
+
+.stat-num {
+  font-size: clamp(2rem, 5vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.stat-label {
+  font-size: 0.98rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- gradient wordmark ---------- */
+.awn-brand-wordmark {
+  background: var(--awn-sweep);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.awn-tashkeel {
+  background: var(--awn-sweep);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- gradient rules ---------- */
+.section-pad > .container > hr,
+.awn-gradient-rule,
+.hero + .section-pad::before,
+section .awn-rule {
+  border: 0;
+  height: 2px;
+  background: var(--awn-sweep);
+  opacity: 0.5;
+  border-radius: 2px;
+}
+
+.awn-section-head {
+  position: relative;
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+}
+
+.awn-section-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: min(190px, 45%);
+  border-radius: 2px;
+  background: var(--awn-sweep);
+  opacity: 0.65;
+}
+
+/* ---------- gradient card edges ---------- */
+.awn-sculpt-card {
+  position: relative;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#fffdfa, #fffdfa) padding-box,
+    var(--awn-sweep-soft) border-box;
+  box-shadow: 0 14px 34px -26px rgba(44, 27, 24, 0.55);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.awn-sculpt-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 22px 44px -26px rgba(44, 27, 24, 0.5);
+}
+
+.stats-band {
+  position: relative;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#fffdfa, #fffdfa) padding-box,
+    var(--awn-sweep-soft) border-box;
+}
+
+.stat-item + .stat-item {
+  border-left: 1px solid transparent;
+  border-image: var(--awn-sweep) 1;
+}
+
+/* ---------- drifting shapes ---------- */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(42px);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blob-1 {
+  background: radial-gradient(circle, rgba(224, 109, 43, 0.55), transparent 70%);
+  animation: awn-drift-a 26s ease-in-out infinite;
+}
+
+.blob-2 {
+  background: radial-gradient(circle, rgba(122, 90, 248, 0.5), transparent 70%);
+  animation: awn-drift-b 32s ease-in-out infinite;
+}
+
+.blob-3 {
+  background: radial-gradient(circle, rgba(255, 209, 102, 0.55), transparent 70%);
+  animation: awn-drift-c 24s ease-in-out infinite;
+}
+
+.awn-float-shape {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.28;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.awn-float-shape.one {
+  width: 22rem;
+  height: 22rem;
+  top: -6rem;
+  right: -8rem;
+  background: radial-gradient(circle, rgba(255, 95, 162, 0.55), transparent 70%);
+  animation: awn-drift-a 30s ease-in-out infinite;
+}
+
+.awn-float-shape.two {
+  width: 18rem;
+  height: 18rem;
+  bottom: 8rem;
+  left: -7rem;
+  background: radial-gradient(circle, rgba(122, 90, 248, 0.45), transparent 70%);
+  animation: awn-drift-b 38s ease-in-out infinite;
+}
+
+@keyframes awn-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(2.2rem, -1.6rem, 0) scale(1.08); }
+}
+
+@keyframes awn-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.04); }
+  50% { transform: translate3d(-2.6rem, 1.8rem, 0) scale(0.96); }
+}
+
+@keyframes awn-drift-c {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(1.4rem, 2.2rem, 0); }
+}
+
+/* ---------- scroll progress thread ---------- */
+.awn-progress-thread {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: var(--awn-sweep);
+  background-size: 220% 100%;
+  z-index: 1080;
+  pointer-events: none;
+  transition: transform 0.08s linear;
+}
+
+/* ---------- reveals ---------- */
+.awn-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 0.68, 0.35, 1);
+  will-change: opacity, transform;
+}
+
+.awn-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* keep content visible if scripting never runs */
+.no-js .awn-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 575.98px) {
+  body,
+  p,
+  li {
+    font-size: 1.02rem;
+  }
+
+  .stat-item + .stat-item {
+    border-left: 0;
+    border-top: 1px solid transparent;
+    border-image: var(--awn-sweep) 1;
+  }
+
+  .awn-sculpt-card {
+    border-radius: 18px;
+  }
+
+  .awn-float-shape {
+    opacity: 0.18;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .blob,
+  .awn-float-shape,
+  .awn-progress-thread {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .awn-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .awn-sculpt-card {
+    transition: none;
+  }
+
+  .awn-sculpt-card:hover {
+    transform: none;
+  }
+}

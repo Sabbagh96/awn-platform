@@ -5,7 +5,9 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 
 import "./styles/awn-theme.css";
+import "./styles/awn-restyle.css";
 import AppShellHeader from "./components/AppShellHeader";
+import MotionLayer from "./components/MotionLayer";
 
 import { AuthProvider } from "./auth/AuthContext";
 import { CartProvider } from "./context/CartContext";
@@ -91,6 +93,7 @@ const router = (
       />
       <Route path="*" element={<HomeView />} />
     </Routes>
+    <MotionLayer />
     <Footer />
   </BrowserRouter>
 );
