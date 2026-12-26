@@ -1,7 +1,5 @@
 import React from "react";
 import { NavLink } from "react-router";
-import Navbar from "../Temp/Navbar";
-import Footer from "../Temp/Footer";
 
 function HowItWorksPage() {
   return (

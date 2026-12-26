@@ -10,7 +10,6 @@ import AppShellHeader from "./components/AppShellHeader";
 import { AuthProvider } from "./auth/AuthContext";
 import { CartProvider } from "./context/CartContext";
 import RoleGuard from "./auth/RoleGuard";
-import SessionBar from "./auth/SessionBar";
 import LoginPage from "./auth/LoginPage";
 import RegisterPage from "./auth/RegisterPage";
 
@@ -27,7 +26,6 @@ import VolunteersPage from "./Volunteers/VolunteersPage";
 import ContactPage from "./Contact/ContactPage";
 import AllProducts from "./Products/AllProducts";
 import AllCart from "./Cart/AllCart";
-import Navbar from "./Temp/Navbar";
 import Footer from "./Temp/Footer";
 
 import AwnChatBot from "./components/AwnChatBot";

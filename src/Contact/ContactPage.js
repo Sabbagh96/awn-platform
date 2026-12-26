@@ -1,6 +1,4 @@
 import React from "react";
-import Navbar from "../Temp/Navbar";
-import Footer from "../Temp/Footer";
 
 function ContactPage() {
   return (
