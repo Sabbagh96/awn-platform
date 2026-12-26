@@ -28,7 +28,6 @@ import AllProducts from "./Products/AllProducts";
 import AllCart from "./Cart/AllCart";
 import Footer from "./Temp/Footer";
 
-import AwnChatBot from "./components/AwnChatBot";
 
 const HomeView = () => (
   <>
@@ -92,7 +91,6 @@ const router = (
       />
       <Route path="*" element={<HomeView />} />
     </Routes>
-    <AwnChatBot />
     <Footer />
   </BrowserRouter>
 );

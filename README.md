@@ -68,12 +68,16 @@ Not here yet, on purpose. The app needs your own Supabase project to render anyt
 
 ## Problems I solved
 
-**The app could not be run by anyone else.** `.env.example` was an empty file, so a fresh clone started with no Supabase URL and no anon key: every screen came up empty and nothing said why. The file now lists the four variables the code actually reads (`REACT_APP_SUPABASE_URL`, `REACT_APP_SUPABASE_ANON_KEY`, `REACT_APP_ADMIN_EMAIL`, `REACT_APP_GEMINI_API_KEY`) with the shape of each value.
+**The app could not be run by anyone else.** `.env.example` was an empty file, so a fresh clone started with no Supabase URL and no anon key: every screen came up empty and nothing said why. The file now lists the four variables the code actually reads (`REACT_APP_SUPABASE_URL`, `REACT_APP_SUPABASE_ANON_KEY`, `REACT_APP_ADMIN_EMAIL`) with the shape of each value.
 
 **The repository carried 17 MB of images and a whole unused theme.** `public/theme2/` holds eight static HTML pages (blog, FAQ, privacy policy…) from the original template, and three PNGs weigh 3.7 MB, 2.5 MB and 1.5 MB. The screenshot in this README is the same landing page compressed from 3.7 MB to 140 KB, which is the size the app should ship. Nothing has been deleted yet — the theme files are still there.
 
-**Known issue, not yet fixed:** the chat reads `REACT_APP_GEMINI_API_KEY` in the browser (`src/components/AwnChatBot.jsx:63`). Any variable that starts with `REACT_APP_` is compiled into the JavaScript bundle, so the key is readable by anyone who opens the site. The fix is a small server route that holds the key and forwards the request; until then, restrict the key by HTTP referrer in Google Cloud Console.
+The floating chat widget that read a Gemini key in the browser has been removed, so no API key is compiled into the bundle any more.
 
 ## Status
 
-Deployed at https://awn-meals.vercel.app. It needs `REACT_APP_SUPABASE_URL` and `REACT_APP_SUPABASE_ANON_KEY` set on the host to show any data, so the deployed page currently shows the landing page with empty lists.
+Deployed at https://awn-meals.vercel.app against a live Supabase project: the meal list, sign-up, the donor, charity and volunteer panels and the admin dashboard all read and write real rows, and Row Level Security is on for every table.
+
+Four sample donations are seeded so a first visit is not an empty page. Delete them in the Supabase Table Editor when real donations start.
+
+Sign in with the `admin` alias and the address in `REACT_APP_ADMIN_EMAIL` to reach the admin dashboard.
