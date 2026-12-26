@@ -33,7 +33,7 @@ function ContactPage() {
                 </span>
                 <div>
                   <strong>Email Us</strong>
-                  <div className="text-muted small">hello@awn.org</div>
+                  <div className="text-muted small">mohamed.ibrahim3174@gmail.com</div>
                 </div>
               </div>
               <div className="contact-info-item">

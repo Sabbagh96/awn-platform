@@ -85,11 +85,13 @@ function Footer() {
               </div>
               <div className="d-flex align-items-center gap-2">
                 <Mail size={15} style={{ color: "#ff9b5e" }} />
-                <span>hello@awn.org</span>
+                <a href="mailto:mohamed.ibrahim3174@gmail.com">
+                  mohamed.ibrahim3174@gmail.com
+                </a>
               </div>
               <div className="d-flex align-items-center gap-2">
                 <Phone size={15} style={{ color: "#ff9b5e" }} />
-                <span>+20 121 166 7744</span>
+                <a href="tel:+201129404475">+20 112 940 4475</a>
               </div>
             </div>
           </div>
