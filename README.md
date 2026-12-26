@@ -76,4 +76,4 @@ Not here yet, on purpose. The app needs your own Supabase project to render anyt
 
 ## Status
 
-Frontend complete. Not deployed yet.
+Deployed at https://awn-meals.vercel.app. It needs `REACT_APP_SUPABASE_URL` and `REACT_APP_SUPABASE_ANON_KEY` set on the host to show any data, so the deployed page currently shows the landing page with empty lists.
