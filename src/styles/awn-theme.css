@@ -345,3 +345,10 @@ h5,
   overflow-y: auto;
   animation: awnSideSlide 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* Keep the floating chat bubble from covering footer text on phones */
+@media (max-width: 700px) {
+  .awn-petrol-footer {
+    padding-bottom: 5.5rem !important;
+  }
+}
